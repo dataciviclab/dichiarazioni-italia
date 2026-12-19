@@ -1916,7 +1916,7 @@
         "irap_italia_estero__mart_regioni_anno"
       ],
       "last_run": {
-        "at": "2026-12-02T00:43:50.008317+00:00",
+        "at": "2026-12-19T20:02:24.323741+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -2048,7 +2048,7 @@
         "irap_vp_regime__mart_regioni_anno"
       ],
       "last_run": {
-        "at": "2026-12-02T00:44:17.186001+00:00",
+        "at": "2026-12-19T20:02:47.244999+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -2144,7 +2144,7 @@
         "ires_redditi_regione__mart_regioni_anno"
       ],
       "last_run": {
-        "at": "2026-12-02T00:44:39.721574+00:00",
+        "at": "2026-12-19T20:03:12.100926+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -2578,7 +2578,7 @@
         "irpef_comunale__mart_fasce"
       ],
       "last_run": {
-        "at": "2026-12-02T00:47:37.464943+00:00",
+        "at": "2026-12-19T20:03:38.657372+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -2761,8 +2761,8 @@
         "iva_regionale__mart_trend_regioni"
       ],
       "last_run": {
-        "at": "2026-12-02T00:48:39.171552+00:00",
-        "year": 2024,
+        "at": "2026-12-19T20:04:03.534386+00:00",
+        "year": 2025,
         "status": "SUCCESS"
       }
     },
@@ -2872,8 +2872,8 @@
         "iva_sez_attivita__mart_settori_anno"
       ],
       "last_run": {
-        "at": "2026-12-02T00:49:05.225275+00:00",
-        "year": 2025,
+        "at": "2026-12-19T20:04:24.227886+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -3121,7 +3121,7 @@
         "mef_irpef_regionale__irpef_regione_classe"
       ],
       "last_run": {
-        "at": "2026-12-02T00:49:32.885888+00:00",
+        "at": "2026-12-19T20:04:47.374535+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
