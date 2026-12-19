@@ -20,7 +20,7 @@ URL annuale: `https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?
 - **Lettura posizionale**: `header: false`, `skip: 9`, delimitatore `;`, tutte le colonne `VARCHAR` (`source: config_only`).
 - **Non additività**: le colonne sono voci dichiarate su righe diverse del modello, non componenti di una somma. `reddito_continuita` è un sottoinsieme del totale, non un'alternativa.
 - **Anomalia fonte a.i. 2017**: reddito di impresa in contabilità semplificata crolla e perdite aumentano (issue #25); il dato è nella fonte, va trattato come sospetto e non letto come trend.
-- **Celle oscurate**: circa il 5% delle righe ha almeno una cella `NULL`.
+- **Celle oscurate**: 49 righe su 396 (12,4%) hanno almeno una cella `NULL`.
 - **Valori**: raw in migliaia di euro, clean in euro (×1000); `***` → `NULL`; colonne "Media" scartate; `TOTALE` e nota escluse.
 
 ## Mart

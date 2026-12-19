@@ -63,4 +63,4 @@
 - **38 classi** di volume d'affari, da "assenza dichiarazione IVA" a "oltre 250.000.000" euro.
 - La prima classe (`codice = '00'`) è **assenza di dichiarazione IVA**: non è un volume d'affari pari a zero.
 - `codice` è il codice di classe della fonte (`00`–`37`).
-- **Celle oscurate**: circa il 10% delle righe ha almeno una cella `NULL`. Per questo la somma del reddito di questo taglio può risultare leggermente inferiore a quella di `acsp_tutte_regione` (fino a ~0,17 mld nel 2021; allineata dal 2022).
+- **Celle oscurate**: 73 righe su 456 (16,0%) hanno almeno una cella `NULL`. Per questo la somma del reddito di questo taglio può risultare leggermente inferiore a quella di `acsp_tutte_regione` (fino a ~0,17 mld nel 2021; allineata dal 2022).

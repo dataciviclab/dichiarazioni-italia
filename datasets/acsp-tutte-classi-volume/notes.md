@@ -21,7 +21,7 @@ URL annuale: `https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?
 - **Non additività**: le colonne sono voci dichiarate su righe diverse del modello, non componenti di una somma. `reddito_continuita` è un sottoinsieme del totale.
 - **Prima classe**: `codice = '00'` significa assenza di dichiarazione IVA, non volume zero.
 - **Anomalia fonte a.i. 2017**: stessa anomalia della famiglia ACSP (issue #25), non leggere il 2017 come trend.
-- **Celle oscurate**: circa il 10% delle righe ha almeno una cella `NULL`; per questo i totali del taglio possono differire leggermente da `acsp_tutte_regione`.
+- **Celle oscurate**: 73 righe su 456 (16,0%) hanno almeno una cella `NULL`; per questo i totali del taglio possono differire leggermente da `acsp_tutte_regione`.
 - **Valori**: raw in migliaia di euro, clean in euro (×1000); `***` → `NULL`; colonne "Media" scartate; `TOTALE` e nota escluse.
 
 ## Mart
