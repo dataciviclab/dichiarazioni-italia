@@ -6,6 +6,7 @@ dataset:
   source_id: "mef_finanze"
   tags: [finanza-pubblica, iva, settore, ateaco]
   category: finanza-pubblica
+  description: "IVA: volume d'affari, acquisti, valore aggiunto e imposta per sezione di attività ATECO. Anno d'imposta 2014-2024."
   # years = anno di presentazione (URL MEF); il clean espone l'anno d'imposta.
   # time_coverage è in ANNI D'IMPOSTA (2014-2024): senza questa dichiarazione il
   # registry riporta gli anni-cartella (2015-2025) come se fossero anni d'imposta.
@@ -88,7 +89,12 @@ mart:
       sql: "sql/mart_settori_anno.sql"
   required_tables:
     - "mart_settori_anno"
-  validate: {}
+  validate:
+    table_rules:
+      mart_settori_anno:
+        required_columns: [anno, sezione_attivita, codice, contribuenti, volume_affari_eur, va_fiscale_eur, imposta_dovuta_eur, imposta_credito_eur, quota_volume_pct, rank_volume]
+        primary_key: [anno, sezione_attivita]
+        min_rows: 20
 
 validation:
   fail_on_error: true

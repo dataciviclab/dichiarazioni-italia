@@ -7,6 +7,7 @@ dataset:
   source_id: "mef_finanze"
   tags: [finanza-pubblica, iva, regionale]
   category: finanza-pubblica
+  description: "IVA: volume d'affari, valore aggiunto, imposta dovuta e a credito per regione. Anno d'imposta 2014-2024."
   years: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
   # 2009-2014 disponibili ma con schema colonne diverso (v1)
   # years = anno di presentazione; anno d'imposta = years - 1

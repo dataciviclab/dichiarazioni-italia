@@ -6,6 +6,7 @@ dataset:
   source_id: "mef_finanze"
   tags: [finanza-pubblica, irap, regionale, produzione-netta, estero]
   category: finanza-pubblica
+  description: "IRAP: produzione netta realizzata in Italia e all'estero per regione. Anno d'imposta 2014-2023."
   # years = anno di presentazione (URL MEF); la clean espone l'anno d'imposta
   years: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
   time_coverage: {start_year: 2014, end_year: 2023}
@@ -63,7 +64,12 @@ mart:
       sql: "sql/mart_regioni_anno.sql"
   required_tables:
     - "mart_regioni_anno"
-  validate: {}
+  validate:
+    table_rules:
+      mart_regioni_anno:
+        required_columns: [anno, regione, cod_regione, contribuenti, prod_netta_eur, vp_estero_eur, vp_italia_eur, quota_estero_pct, quota_nazionale_pct, rank_produzione]
+        primary_key: [anno, regione]
+        min_rows: 20
 
 validation:
   fail_on_error: true

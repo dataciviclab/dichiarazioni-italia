@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "dichiarazioni-italia",
   "source_repo": "dataciviclab/dichiarazioni-italia",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-19",
   "gcs": {
     "clean": "year",
     "prefix": "dichiarazioni-italia/"
@@ -1831,6 +1831,7 @@
     {
       "slug": "irap_italia_estero",
       "name": "Irap Italia Estero",
+      "description": "IRAP: produzione netta realizzata in Italia e all'estero per regione. Anno d'imposta 2014-2023.",
       "source_id": "mef_finanze",
       "tags": [
         "finanza-pubblica",
@@ -1923,6 +1924,7 @@
     {
       "slug": "irap_vp_regime",
       "name": "Irap Vp Regime",
+      "description": "IRAP: valore della produzione netta per regime applicato (contabilità ordinaria/semplificata, forfetario, agricoli, arti e professioni, enti non commerciali) e regione. Anno d'imposta 2014-2023.",
       "source_id": "mef_finanze",
       "tags": [
         "finanza-pubblica",
@@ -2054,6 +2056,7 @@
     {
       "slug": "ires_redditi_regione",
       "name": "Ires Redditi Regione",
+      "description": "IRES: reddito e perdita d'impresa delle società di capitali per regione. Anno d'imposta 2014-2023.",
       "source_id": "mef_finanze",
       "tags": [
         "finanza-pubblica",
@@ -2276,6 +2279,7 @@
     {
       "slug": "irpef_comunale",
       "name": "Irpef Comunale",
+      "description": "IRPEF: redditi, imposte, addizionali e distribuzione per fasce di reddito dei comuni italiani. Anno d'imposta 2015-2024.",
       "source_id": "mef_finanze",
       "tags": [
         "finanza-pubblica",
@@ -2651,6 +2655,7 @@
     {
       "slug": "iva_regionale",
       "name": "Iva Regionale",
+      "description": "IVA: volume d'affari, valore aggiunto, imposta dovuta e a credito per regione. Anno d'imposta 2014-2024.",
       "source_id": "mef_finanze",
       "tags": [
         "finanza-pubblica",
@@ -2764,6 +2769,7 @@
     {
       "slug": "iva_sez_attivita",
       "name": "Iva Sez Attivita",
+      "description": "IVA: volume d'affari, acquisti, valore aggiunto e imposta per sezione di attività ATECO. Anno d'imposta 2014-2024.",
       "source_id": "mef_finanze",
       "tags": [
         "finanza-pubblica",
@@ -2874,6 +2880,7 @@
     {
       "slug": "mef_irpef_regionale",
       "name": "Mef Irpef Regionale",
+      "description": "IRPEF: contribuenti e redditi per regione e classe di reddito complessivo (MEF REG_tipo_reddito). Anno d'imposta 2016-2024.",
       "source_id": "mef_finanze",
       "tags": [
         "finanza-pubblica",
@@ -3296,19 +3303,31 @@
       "slug": "irap_italia_estero__mart_regioni_anno",
       "dataset": "irap_italia_estero",
       "table": "mart_regioni_anno",
-      "layout": "glob"
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "regione"
+      ]
     },
     {
       "slug": "irap_vp_regime__mart_regioni_anno",
       "dataset": "irap_vp_regime",
       "table": "mart_regioni_anno",
-      "layout": "glob"
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "regione"
+      ]
     },
     {
       "slug": "ires_redditi_regione__mart_regioni_anno",
       "dataset": "ires_redditi_regione",
       "table": "mart_regioni_anno",
-      "layout": "glob"
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "regione"
+      ]
     },
     {
       "slug": "irpef_calcolo_tipologia__mart_regioni_anno",
@@ -3335,25 +3354,42 @@
       "slug": "irpef_comunale__mart_comuni",
       "dataset": "irpef_comunale",
       "table": "mart_comuni",
-      "layout": "glob"
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "codice_istat_comune"
+      ]
     },
     {
       "slug": "irpef_comunale__mart_fasce",
       "dataset": "irpef_comunale",
       "table": "mart_fasce",
-      "layout": "glob"
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "regione",
+        "provincia"
+      ]
     },
     {
       "slug": "irpef_comunale__mart_sintesi",
       "dataset": "irpef_comunale",
       "table": "mart_sintesi",
-      "layout": "glob"
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "regione"
+      ]
     },
     {
       "slug": "irpef_comunale__mart_trend",
       "dataset": "irpef_comunale",
       "table": "mart_trend",
-      "layout": "glob"
+      "layout": "flat",
+      "primary_key": [
+        "livello",
+        "entita"
+      ]
     },
     {
       "slug": "irpef_imposta_tipologia__mart_anno",
@@ -3406,7 +3442,11 @@
       "slug": "iva_sez_attivita__mart_settori_anno",
       "dataset": "iva_sez_attivita",
       "table": "mart_settori_anno",
-      "layout": "glob"
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "sezione_attivita"
+      ]
     },
     {
       "slug": "mef_irpef_regionale__irpef_regione_classe",
