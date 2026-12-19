@@ -7,7 +7,7 @@ ZIP annuali ufficiali MEF / Finanze:
 
 ## Copertura temporale
 
-2019–2024 (6 anni di dichiarazione). URL pattern confermato per anni dal 2000 al 2024.
+2015–2024 (10 anni di dichiarazione). URL pattern confermato per anni dal 2000 al 2024.
 
 ## Copertura territoriale
 

@@ -63,4 +63,4 @@
 - **33 classi** di reddito dichiarato, da "minore di -1.000" a "oltre 200.000" euro (le soglie delle classi sono in **euro**, non in migliaia). Le soglie sono stabili dal 2014.
 - `codice` è il codice di classe della fonte (`01`–`33`).
 - **Concentrazione** (a.i. 2023): il 4,9% delle società (classe "oltre 200.000") dichiara il **38,9%** del reddito; il top 11% ne dichiara il 50%. 30.580 società dichiarano reddito zero.
-- **Celle oscurate**: circa il 5% delle righe ha almeno una cella `NULL` (la fonte maschera le combinazioni con poche osservazioni).
+- **Celle oscurate**: 49 righe su 396 (12,4%) hanno almeno una cella `NULL` (la fonte maschera le combinazioni con poche osservazioni).

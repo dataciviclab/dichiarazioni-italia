@@ -6,6 +6,7 @@ dataset:
   source_id: "mef_finanze"
   tags: [finanza-pubblica, irpef]
   category: finanza-pubblica
+  description: "IRPEF: redditi, imposte, addizionali e distribuzione per fasce di reddito dei comuni italiani. Anno d'imposta 2015-2024."
   years: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
 
 raw:
@@ -112,6 +113,8 @@ mart:
       sql: "sql/mart_sintesi.sql"
     - name: "mart_trend"
       sql: "sql/mart_trend.sql"
+      years: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+      source_layer: clean
     - name: "mart_fasce"
       sql: "sql/mart_fasce.sql"
   required_tables:
@@ -120,9 +123,21 @@ mart:
   validate:
     table_rules:
       mart_comuni:
+        required_columns: [anno, codice_istat_comune, denominazione_comune, sigla_provincia, regione, numero_contribuenti, reddito_imponibile_eur, imposta_netta_eur, reddito_medio_per_contribuente, aliquota_effettiva_pct, percentile_nazionale_reddito, rank_regionale_reddito, fascia_reddito]
+        primary_key: [anno, codice_istat_comune]
         min_rows: 1000
       mart_sintesi:
+        required_columns: [anno, regione, codice_istat_regione, comuni, contribuenti_totale, reddito_imponibile_totale_eur, imposta_netta_totale_eur, aliquota_effettiva_media_pct, reddito_medio_regionale, cv_reddito_pct]
+        primary_key: [anno, regione]
         min_rows: 10
+      mart_trend:
+        required_columns: [livello, entita, primo_anno, ultimo_anno, anni_coperti, delta_reddito_eur, cagr_reddito_pct, segnale_trend_reddito]
+        primary_key: [livello, entita]
+        min_rows: 8000
+      mart_fasce:
+        required_columns: [anno, regione, provincia, comuni, contribuenti_totale, fascia_0_10k, fascia_oltre_120k, quota_0_10k_pct, quota_oltre_55k_pct, rapporto_alta_bassa]
+        primary_key: [anno, regione, provincia]
+        min_rows: 50
 
 validation:
   fail_on_error: true

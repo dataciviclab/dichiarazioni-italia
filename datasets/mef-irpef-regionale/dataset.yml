@@ -6,6 +6,7 @@ dataset:
   source_id: "mef_finanze"
   tags: [finanza-pubblica, mef, irpef]
   category: finanza-pubblica
+  description: "IRPEF: contribuenti e redditi per regione e classe di reddito complessivo (MEF REG_tipo_reddito). Anno d'imposta 2016-2024."
   # years = anno di presentazione (nome del file MEF); il clean espone `anno`
   # (anno d'imposta) = {year} - 1.
   # time_coverage è in ANNI D'IMPOSTA: il file 2025 copre l'a.i. 2024.
@@ -85,6 +86,7 @@ clean:
     trim_whitespace: true
   validate:
     not_null: [anno]
+    primary_key: [anno, regione, classe_reddito]
 
 mart:
   tables:
