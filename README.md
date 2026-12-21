@@ -85,7 +85,7 @@ WHERE anno = 2023 ORDER BY volume_affari_eur DESC;
 
 **Parquet**: clean in `out/data/clean/<dataset>/<year>/`, mart in `out/data/mart/<dataset>/`.
 **MCP**: i dataset pubblicati sono interrogabili via `find` / `gcs_query`.
-**Riproduci**: `make check` (valida i config) · `make run-all` (esegue tutto).
+**Riproduci**: `make check` (valida i config) · `make run-all` (esegue tutto) · `make run-all YEARS=latest` (solo ultimo anno configurato) · `make run-raw|run-clean|run-mart` (un layer).
 
 ## Dashboard
 
