@@ -17,6 +17,13 @@ make check
 
 # Esegui tutte le pipeline
 make run-all
+
+# Solo l'ultimo anno configurato (o lista esplicita: YEARS=2024,2025)
+make run-all YEARS=latest
+
+# Un solo layer (richiede gli input del layer in locale)
+make run-clean
+make run-mart
 ```
 
 ## Struttura del repo

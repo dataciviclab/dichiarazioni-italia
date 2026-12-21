@@ -18,6 +18,15 @@ on:
   schedule:
     - cron: "0 6 1 * *"
   workflow_dispatch:
+    inputs:
+      datasets:
+        description: "Uno o più slug separati da virgola (o path dataset.yml). Vuoto = tutti. Vedi ADR-002."
+        required: false
+        default: ""
+      years:
+        description: "Anni per il run: vuoto = default; 'latest' = ultimo anno configurato; oppure lista (es. 2024,2025)."
+        required: false
+        default: ""
 
 concurrency:
   group: dichiarazioni-italia-pipeline-${{ github.event.pull_request.number || github.ref || 'schedule' }}
@@ -31,6 +40,8 @@ jobs:
       repo-slug: "dichiarazioni-italia"
       # Su PR merged: solo dataset cambiati (batch). Su schedule/dispatch: tutti.
       detect-paths: "datasets"
+      datasets: ${{ inputs.datasets }}
+      years: ${{ inputs.years }}
       run-command: "make run-all"
       run-batch-command: "make run-batch"
       # Gira dopo il run e prima del sync: se le etichette `regione` derivano
