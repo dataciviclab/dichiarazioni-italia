@@ -25,6 +25,7 @@ URL annuale: `https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?
 ## Mart
 
 - `mart_regioni_anno` — regione × anno (per-anno): contribuenti, produzione netta, quote Italia/estero, quota nazionale, rank.
+- `mart_anno` — serie nazionale per anno d'imposta (multi-year): contribuenti, produzione netta e produzione realizzata in Italia/estero con quote. Somma le 21 regioni; restano i caveat di perimetro 2021/2022.
 
 ## Riferimenti
 

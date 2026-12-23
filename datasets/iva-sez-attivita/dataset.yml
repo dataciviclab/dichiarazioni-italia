@@ -87,14 +87,27 @@ mart:
   tables:
     - name: "mart_settori_anno"
       sql: "sql/mart_settori_anno.sql"
+    # Serie nazionale multi-anno (aggregato su tutte le sezioni ATECO)
+    - name: "mart_anno"
+      sql: "sql/mart_anno.sql"
+      years: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
   required_tables:
     - "mart_settori_anno"
+    - "mart_anno"
   validate:
     table_rules:
       mart_settori_anno:
         required_columns: [anno, sezione_attivita, codice, contribuenti, volume_affari_eur, va_fiscale_eur, imposta_dovuta_eur, imposta_credito_eur, quota_volume_pct, rank_volume]
         primary_key: [anno, sezione_attivita]
         min_rows: 20
+      mart_anno:
+        required_columns: [anno, n_sezioni, contribuenti, volume_frequenza, volume_affari_eur, acquisti_frequenza, acquisti_eur, va_frequenza, va_fiscale_eur, imposta_dovuta_frequenza, imposta_dovuta_eur, imposta_credito_frequenza, imposta_credito_eur, va_per_dichiarante_eur, quota_contribuenti_credito_pct]
+        primary_key: [anno]
+        not_null: [anno]
+        min_rows: 11
+        ranges:
+          n_sezioni: {min: 22, max: 23}
+          quota_contribuenti_credito_pct: {min: 0, max: 100}
 
 validation:
   fail_on_error: true

@@ -117,9 +117,14 @@ mart:
       source_layer: clean
     - name: "mart_fasce"
       sql: "sql/mart_fasce.sql"
+    # Serie nazionale multi-anno (esclusa riga codice ISTAT 0)
+    - name: "mart_anno"
+      sql: "sql/mart_anno.sql"
+      years: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
   required_tables:
     - "mart_comuni"
     - "mart_sintesi"
+    - "mart_anno"
   validate:
     table_rules:
       mart_comuni:
@@ -130,6 +135,13 @@ mart:
         required_columns: [anno, regione, codice_istat_regione, comuni, contribuenti_totale, reddito_imponibile_totale_eur, imposta_netta_totale_eur, aliquota_effettiva_media_pct, reddito_medio_regionale, cv_reddito_pct]
         primary_key: [anno, regione]
         min_rows: 10
+      mart_anno:
+        required_columns: [anno, comuni, contribuenti, reddito_imponibile_eur, imposta_netta_eur, addizionale_comunale_eur, addizionale_regionale_eur, reddito_lavoro_dipendente_eur, reddito_pensione_eur, reddito_fabbricati_eur, reddito_partecipazione_eur, reddito_lavoro_autonomo_eur, reddito_complessivo_eur, reddito_medio_per_contribuente_eur, aliquota_effettiva_media_pct]
+        primary_key: [anno]
+        not_null: [anno]
+        min_rows: 10
+        ranges:
+          aliquota_effettiva_media_pct: {min: 0, max: 100}
       mart_trend:
         required_columns: [livello, entita, primo_anno, ultimo_anno, anni_coperti, delta_reddito_eur, cagr_reddito_pct, segnale_trend_reddito]
         primary_key: [livello, entita]

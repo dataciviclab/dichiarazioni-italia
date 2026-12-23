@@ -98,3 +98,10 @@ min_bytes = 200
 name = "mef-irpef-regionale-2026"
 url = "https://www1.finanze.gov.it/finanze/analisi_stat/public/v_4_0_0/contenuti/REG_tipo_reddito_2026.csv?d=1615465800"
 min_bytes = 200
+
+[tool.pytest.ini_options]
+markers = [
+    "regression: regressione su dati, SQL o contratti gia' verificati",
+    "contract: contratto pubblico del repository",
+    "smoke: smoke test di compilazione delle pagine dashboard",
+]

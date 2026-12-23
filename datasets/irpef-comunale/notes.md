@@ -104,3 +104,6 @@ Il clean è raw-faithful: nessuna logica interpretativa, nessun case/when, nessu
 | `mart_sintesi` | Statistiche regionali: redditi, imposte, composizione fonti (lavoro, pensione, autonomo), disuguaglianza intra-regionale (CV, delta max-min) | `irpef_by_regione` + `mart_fonti_reddito` + `mart_diseguaglianza` |
 | `mart_trend` | CAGR reddito per comune e regione (multi-anno via glob) | `irpef_capacita_fiscale_multi_anno` |
 | `mart_fasce` | Distribuzione contribuenti per fascia di reddito per provincia, con rapporto alta/bassa | `mart_fasce_reddito` |
+| `mart_anno` | Serie nazionale per anno d'imposta: comuni, contribuenti, reddito imponibile, imposta netta, addizionali, reddito medio e aliquota effettiva; stesse esclusioni di `mart_sintesi` | — |
+
+- `mart_anno` esclude la riga aggregata `codice_istat_comune = '0'` e i comuni con contribuenti/imponibile non positivi, come `mart_sintesi`. `reddito_complessivo_eur` è presente solo dall'a.i. 2023 (NULL prima): non usarlo come serie storica completa.

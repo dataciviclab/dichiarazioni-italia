@@ -48,6 +48,11 @@ Il raw MEF ha formato "report rigato" — ogni regione ha 34 righe impilate, una
 - 34 classi di reddito nel MEF REG (vs 21 dichiarate nell'issue) — il `mart.sql` le mappa tutte e 34; vedi il caveat sopra.
 - Filtro `Mancante/errata` gia nel WHERE della clean.sql.
 
+## Mart
+
+- `irpef_regione_classe` — regione × anno: totale contribuenti e contribuenti nelle fasce inferiore (≤ 0 €), media e superiore (≥ 10.000 €), con guardie `num_classi_presente = 34` e `classi_non_mappate = 0`.
+- `mart_anno` — serie nazionale per anno d'imposta (multi-year): somma delle 21 regioni con le stesse fasce e percentuali (`contribuenti_fascia_*`, `pct_fascia_*`), più `num_classi_presente` e `classi_non_mappate`; stessa mappatura esplicita delle 34 classi.
+
 ## Status
 
 Pipeline OK su tutti i 9 anni (a.i. 2016-2024). Multi-anno confermato. Mergiata con #35.
