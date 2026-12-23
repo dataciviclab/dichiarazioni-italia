@@ -68,14 +68,24 @@ mart:
   tables:
     - name: "mart_regioni_anno"
       sql: "sql/mart_regioni_anno.sql"
+    # Serie nazionale multi-anno (anno d'imposta)
+    - name: "mart_anno"
+      sql: "sql/mart_anno.sql"
+      years: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
   required_tables:
     - "mart_regioni_anno"
+    - "mart_anno"
   validate:
     table_rules:
       mart_regioni_anno:
         required_columns: [anno, regione, n_dichiarazioni, reddito_totale_eur, perdita_totale_eur, quota_reddito_pct, rank_reddito]
         primary_key: [anno, regione]
         min_rows: 20
+      mart_anno:
+        required_columns: [anno, n_dichiarazioni, reddito_continuita_freq, reddito_continuita_eur, perdita_continuita_freq, perdita_continuita_eur, reddito_totale_freq, reddito_totale_eur, perdita_totale_freq, perdita_totale_eur, saldo_reddito_eur, reddito_medio_dichiarazione_eur]
+        primary_key: [anno]
+        not_null: [anno]
+        min_rows: 10
 
 validation:
   fail_on_error: true

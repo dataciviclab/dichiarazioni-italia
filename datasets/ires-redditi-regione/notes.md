@@ -25,6 +25,7 @@ URL annuale: `https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?
 ## Mart
 
 - `mart_regioni_anno` — regione × anno (per-anno): dichiarazioni, reddito e perdita (totale e in continuità), quota, rank.
+- `mart_anno` — serie nazionale per anno d'imposta (multi-year): dichiarazioni, reddito e perdita (totale e in continuità), `saldo_reddito_eur` (reddito − perdita) e reddito medio per dichiarazione. Reddito e perdita restano esiti alternativi, non si sommano.
 
 ## Riferimenti
 

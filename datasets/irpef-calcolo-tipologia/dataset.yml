@@ -128,9 +128,14 @@ mart:
       years: [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     - name: "mart_regioni_anno"
       sql: "sql/mart_regioni_anno.sql"
+    # Serie nazionale multi-anno: somma delle sei tipologie (perimetro)
+    - name: "mart_anno"
+      sql: "sql/mart_anno.sql"
+      years: [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
   required_tables:
     - "mart_tipologie_anno"
     - "mart_regioni_anno"
+    - "mart_anno"
   validate:
     table_rules:
       mart_tipologie_anno:
@@ -141,6 +146,16 @@ mart:
         required_columns: [anno, regione, cod_regione, cod_tipologia, tipologia, contribuenti, imposta_lorda_eur, imposta_netta_eur, aliquota_lorda_pct, aliquota_netta_pct, incidenza_detrazioni_pct]
         primary_key: [anno, regione, cod_tipologia]
         min_rows: 120
+      mart_anno:
+        required_columns: [anno, n_tipologie, contribuenti, reddito_complessivo_eur, reddito_imponibile_eur, imposta_lorda_eur, detrazioni_eur, imposta_netta_eur, aliquota_lorda_pct, aliquota_netta_pct, incidenza_detrazioni_pct, reddito_imponibile_medio_eur, imposta_netta_media_eur]
+        primary_key: [anno]
+        not_null: [anno]
+        min_rows: 12
+        ranges:
+          n_tipologie: {min: 6, max: 6}
+          aliquota_lorda_pct: {min: 0, max: 100}
+          aliquota_netta_pct: {min: 0, max: 100}
+          incidenza_detrazioni_pct: {min: 0, max: 100}
 
 validation:
   fail_on_error: true

@@ -26,6 +26,7 @@ URL annuale: `https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?
 ## Mart
 
 - `mart_regioni_anno` — regione × anno (per-anno): produzione per regime, deduzioni, produzione netta, quota nazionale, rank.
+- `mart_anno` — serie nazionale per anno d'imposta (multi-year): stessi regimi in colonne larghe, deduzioni, produzione netta e `incidenza_deduzioni_pct`. Restano il break 2014→2015 e il cambio di perimetro 2022.
 
 ## Riferimenti
 

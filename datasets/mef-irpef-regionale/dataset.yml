@@ -92,7 +92,11 @@ mart:
   tables:
     - name: "irpef_regione_classe"
       sql: "sql/mart.sql"
-  required_tables: ["irpef_regione_classe"]
+    # Serie nazionale multi-anno (21 regioni aggregate per anno)
+    - name: "mart_anno"
+      sql: "sql/mart_anno.sql"
+      years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+  required_tables: ["irpef_regione_classe", "mart_anno"]
   validate:
     table_rules:
       irpef_regione_classe:
@@ -106,6 +110,17 @@ mart:
           num_classi_presente: {min: 34, max: 34}
           classi_non_mappate: {min: 0, max: 0}
           pct_fascia_inferiore: {min: 0, max: 100}
+          pct_fascia_superiore: {min: 0, max: 100}
+      mart_anno:
+        required_columns: [anno, totale_contribuenti, contribuenti_fascia_inferiore, contribuenti_fascia_media, contribuenti_fascia_superiore, pct_fascia_inferiore, pct_fascia_media, pct_fascia_superiore, num_classi_presente, classi_non_mappate]
+        primary_key: [anno]
+        not_null: [anno]
+        min_rows: 9
+        ranges:
+          num_classi_presente: {min: 34, max: 34}
+          classi_non_mappate: {min: 0, max: 0}
+          pct_fascia_inferiore: {min: 0, max: 100}
+          pct_fascia_media: {min: 0, max: 100}
           pct_fascia_superiore: {min: 0, max: 100}
 
 validation:

@@ -28,6 +28,7 @@ Sei viste con schema identico: `AETIPLD0201` (dipendenti), `AETIPPE0201` (pensio
 
 - `mart_tipologie_anno` — tipologia × anno (multi-year): contribuenti, redditi, imposta lorda/detrazioni/netta, aliquote, incidenza detrazioni, quote, delta, rank.
 - `mart_regioni_anno` — regione × anno × tipologia (per-anno).
+- `mart_anno` — serie nazionale per anno d'imposta (multi-year): somma delle sei tipologie con contribuenti, redditi, imposta lorda/detrazioni/netta, aliquote e medie; `n_tipologie` deve restare 6. È il perimetro delle sei viste, **non** il totale IRPEF italiano: per quello usare `irpef_imposta_tipologia`.
 
 ## Riferimenti
 

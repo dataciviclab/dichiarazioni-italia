@@ -26,6 +26,7 @@ URL annuale: `https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?
 ## Mart
 
 - `mart_settori_anno` — sezione × anno (per-anno): contribuenti, volume, acquisti, valore aggiunto, imposte, quota, rank.
+- `mart_anno` — serie nazionale per anno d'imposta (multi-year): totale di tutte le sezioni per contribuenti, volume, acquisti, valore aggiunto e imposte, con `n_sezioni` che rende visibile il passaggio 22→23 del 2024. Il totale nazionale è aggregato; i confronti per singola sezione a cavallo del 2024 richiedono una mappatura ATECO esplicita.
 
 ## Riferimenti
 
