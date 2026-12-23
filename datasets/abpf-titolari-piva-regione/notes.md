@@ -21,6 +21,7 @@ URL annuale: `https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?
 - **Colonne per nome**: l'insieme delle colonne cambia tra gli anni (149 nomi nei file 2012–2013, 150 nel 2014–2018, 144 dal 2019) e l'ordine non è stabile. Si leggono le 144 colonne comuni alla finestra 2016–2025 con `header: true` + `all_varchar: true`.
 - **Non additività**: le voci sono dichiarazioni distinte, non componenti di una somma. `reddito_netto_regime_forfetario` e `reddito_netto_regime_di_vantaggio` sono regimi alternativi, non vanno sommati al reddito complessivo.
 - **Valori**: raw in migliaia di euro, clean in euro (×1000); `***` (riservatezza) → `NULL`; colonne "Media" scartate (si ricalcolano).
+- **Anomalia fonte a.i. 2017 (issue #25)**: il 2017 è anomalo anche nella vista gemella `ABPFTIT0201` (persone fisiche titolari di partita IVA): reddito d'impresa in contabilità semplificata 29,80 → 25,30 → 29,71 mld € (2016–2018), perdita semplificata 1,56 → 10,72 → 1,64 mld € (+587% nel 2017), reddito complessivo 95,02 → 81,36 → 98,02 mld € (-14,4%). Il salto compare in entrambe le viste (ABPF e ACSP) ed è nella riga `TOTALE` della fonte, non nella pipeline: non usare il 2017 per il trend delle voci semplificate/perdite.
 - **Righe escluse**: header, `TOTALE`, `Non indicata`, `(*) Comprensivo dei valori nulli` e nota finale.
 
 ## Mart
