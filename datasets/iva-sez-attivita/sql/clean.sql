@@ -22,6 +22,14 @@
 -- Valori raw in migliaia di euro → ×1000.
 -- Righe escluse: header (column01 = 'Codice'), TOTALE (codice '0'),
 -- "Non indicata" e la riga-nota finale.
+--
+-- ⚠️ Schema diverso nel file di presentazione 2015 (a.i. 2014): dopo il VA
+-- fiscale compaiono le coppie "Base imponibile" e "IVA di competenza" prima di
+-- "Imposta dovuta" e "Imposta a credito", quindi le ultime due slittano di 6
+-- colonne (e di 7 nelle righe con nome-sezione contenente ';'). Per
+-- `{year} = 2015` la mappatura usa le colonne 18-23; dal 2016 usa 12-17.
+-- Senza questa distinzione il 2014 pubblicava Base imponibile e IVA di
+-- competenza al posto di imposta dovuta/credito.
 
 WITH raw_parsed AS (
     SELECT
@@ -55,16 +63,20 @@ WITH raw_parsed AS (
              THEN column10 ELSE column11
         END AS _va_ammontare,
         CASE WHEN regexp_matches(trim(column01), '^[0-9]{1,2}$')
-             THEN column12 ELSE column13
+             THEN CASE WHEN {year} = 2015 THEN column18 ELSE column12 END
+             ELSE CASE WHEN {year} = 2015 THEN column19 ELSE column13 END
         END AS _imposta_dovuta_frequenza,
         CASE WHEN regexp_matches(trim(column01), '^[0-9]{1,2}$')
-             THEN column13 ELSE column14
+             THEN CASE WHEN {year} = 2015 THEN column19 ELSE column13 END
+             ELSE CASE WHEN {year} = 2015 THEN column20 ELSE column14 END
         END AS _imposta_dovuta_ammontare,
         CASE WHEN regexp_matches(trim(column01), '^[0-9]{1,2}$')
-             THEN column15 ELSE column16
+             THEN CASE WHEN {year} = 2015 THEN column21 ELSE column15 END
+             ELSE CASE WHEN {year} = 2015 THEN column22 ELSE column16 END
         END AS _imposta_credito_frequenza,
         CASE WHEN regexp_matches(trim(column01), '^[0-9]{1,2}$')
-             THEN column16 ELSE column17
+             THEN CASE WHEN {year} = 2015 THEN column22 ELSE column16 END
+             ELSE CASE WHEN {year} = 2015 THEN column23 ELSE column17 END
         END AS _imposta_credito_ammontare
     FROM raw_input
     -- la riga di header (letta come dato con skip: 9) ha 'Codice' nella 2ª cella
