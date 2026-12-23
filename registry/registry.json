@@ -1740,8 +1740,8 @@
         "irap_imposta_regione__mart_imposta_anno"
       ],
       "last_run": {
-        "at": "2026-12-02T00:43:01.141586+00:00",
-        "year": 2023,
+        "at": "2026-12-23T15:45:37.153569+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -2050,8 +2050,8 @@
         "irap_vp_regime__mart_anno"
       ],
       "last_run": {
-        "at": "2026-12-23T13:24:25.003969+00:00",
-        "year": 2023,
+        "at": "2026-12-23T15:46:00.862416+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -2766,7 +2766,7 @@
         "iva_regionale__mart_trend_regioni"
       ],
       "last_run": {
-        "at": "2026-12-19T20:04:03.534386+00:00",
+        "at": "2026-12-23T15:46:22.684270+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
