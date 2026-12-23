@@ -7,6 +7,9 @@
 -- e slittano. Il totale nazionale è aggregato su tutte le sezioni; i confronti
 -- per singola sezione a cavallo del 2024 richiedono una mappatura esplicita.
 -- `n_sezioni` è esposto per rendere visibile il cambio di perimetro.
+-- `quota_contribuenti_credito_pct` = contribuenti con imposta a credito /
+-- contribuenti IVA totali (`contribuenti`), non `va_frequenza` (che conta
+-- chi dichiara valore aggiunto).
 
 SELECT
     anno,
@@ -24,7 +27,7 @@ SELECT
     SUM(imposta_credito_eur) AS imposta_credito_eur,
     ROUND(SUM(va_fiscale_eur) / NULLIF(SUM(va_frequenza), 0), 0) AS va_per_dichiarante_eur,
     ROUND(
-        100.0 * SUM(imposta_credito_frequenza) / NULLIF(SUM(va_frequenza), 0),
+        100.0 * SUM(imposta_credito_frequenza) / NULLIF(SUM(contribuenti), 0),
         1
     ) AS quota_contribuenti_credito_pct
 FROM clean_input

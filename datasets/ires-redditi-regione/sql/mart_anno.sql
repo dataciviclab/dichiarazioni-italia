@@ -4,6 +4,9 @@
 --
 -- Reddito e perdita sono esiti alternativi della stessa dichiarazione: non
 -- vanno sommati. `saldo_reddito_eur` è reddito totale meno perdita totale.
+-- `reddito_medio_dichiarazione_eur` usa `reddito_totale_freq` (dichiarazioni
+-- con reddito), non `n_dichiarazioni` totali: a.i. 2023 313.802 € su 917.104
+-- dichiarazioni con reddito contro 208.007 € su 1.383.554 dichiarazioni totali.
 
 SELECT
     anno,

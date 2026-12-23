@@ -25,7 +25,7 @@ URL annuale: `https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?
 ## Mart
 
 - `mart_regioni_anno` — regione × anno (per-anno): dichiarazioni, reddito e perdita (totale e in continuità), quota, rank.
-- `mart_anno` — serie nazionale per anno d'imposta (multi-year): dichiarazioni, reddito e perdita (totale e in continuità), `saldo_reddito_eur` (reddito − perdita) e reddito medio per dichiarazione. Reddito e perdita restano esiti alternativi, non si sommano.
+- `mart_anno` — serie nazionale per anno d'imposta (multi-year): dichiarazioni, reddito e perdita (totale e in continuità), `saldo_reddito_eur` (reddito − perdita) e reddito medio per dichiarazione. Reddito e perdita restano esiti alternativi, non si sommano. `reddito_medio_dichiarazione_eur` ha denominatore `reddito_totale_freq` (dichiarazioni con reddito), non `n_dichiarazioni`: a.i. 2023 313.802 € su 917.104 dichiarazioni con reddito vs 208.007 € su 1.383.554 totali.
 
 ## Riferimenti
 

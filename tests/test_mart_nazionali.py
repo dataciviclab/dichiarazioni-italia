@@ -178,7 +178,7 @@ def test_iva_mart_anno_totali_e_derivate() -> None:
     assert row["imposta_dovuta_eur"] == 400.0
     assert row["imposta_credito_eur"] == 40.0
     assert row["va_per_dichiarante_eur"] == 90.0
-    assert row["quota_contribuenti_credito_pct"] == 30.0
+    assert row["quota_contribuenti_credito_pct"] == 20.0
 
 
 @pytest.mark.regression
