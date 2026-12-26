@@ -22,11 +22,18 @@ import streamlit as st
 from lab_connectors.duckdb import queries as _dq
 from lab_connectors.duckdb.queries import (
     load_mart_flat as _load_mart_flat,
+)
+from lab_connectors.duckdb.queries import (
     load_mart_table as _load_mart_table,
-    query_clean as _query_clean,
+)
+from lab_connectors.duckdb.queries import (
     years_from_registry,
 )
-from lab_connectors.formatters import fmt_eur, fmt_num, fmt_pct
+from lab_connectors.formatters import (  # noqa: F401  # re-export per pagine
+    fmt_eur,
+    fmt_num,
+    fmt_pct,
+)
 from lab_connectors.registry import load_registry
 
 # Forza risoluzione GCS
@@ -82,9 +89,6 @@ YEARS_IRES = _folders("ires_redditi_regione", 1)               # a.i. 2014-2023
 
 # ── Loader ────────────────────────────────────────────────────────────
 
-def _q(slug: str, sql: str, year: int):
-    return _query_clean(slug, sql, [year], prefix=PREFIX)
-
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def load_mart(slug: str, table: str, year: int):
@@ -112,18 +116,6 @@ def load_mart_all(slug: str, table: str, years: list[int]):
 def load_mart_flat(slug: str, table: str):
     """Mart multi-anno flat: ``{slug}/{table}.parquet``, una riga per anno."""
     return _load_mart_flat(slug, table, prefix=PREFIX)
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def query_multi(slug: str, sql: str, years: list[int]):
-    """Aggrega multi-anno dal clean layer."""
-    return _query_clean(slug, sql, years, prefix=PREFIX)
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def query_clean(slug: str, sql: str, year: int):
-    """Query sul clean layer di un singolo anno."""
-    return _q(slug, sql, year)
 
 
 def dataset_period(slug: str) -> dict[str, int]:
