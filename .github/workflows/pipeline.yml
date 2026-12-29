@@ -47,6 +47,7 @@ jobs:
       # Gira dopo il run e prima del sync: se le etichette `regione` derivano
       # tra le annualità della serie, il job si ferma e non pubblica.
       verify-command: "make audit-regioni"
+      archive-raw-runs: "true"
     permissions:
       contents: write
       pull-requests: write
